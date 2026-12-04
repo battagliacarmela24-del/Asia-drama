@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAMA ASIA 🌸</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff0f8;color:#54204f}
+header{background:linear-gradient(135deg,#d94b9b,#7040a0);color:white;text-align:center;padding:30px 15px}
+header h1{font-size:32px;margin:5px}
+header p{margin:8px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:15px}
+button{border:0;border-radius:20px;padding:12px 17px;background:#a64b9b;color:white;font-weight:bold}
+main{padding:15px;max-width:750px;margin:auto}
+h2{color:#98458c}
+.panel{background:white;border-radius:18px;padding:18px;margin:15px 0;box-shadow:0 3px 12px #e8c5dc}
+input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #e6b9d5;border-radius:10px;font-size:16px}
+.drama{background:#fff7fc;padding:14px;border-radius:14px;margin:10px 0;border-left:5px solid #c36aa8}
+.drama h3{margin:0 0 7px}
+small{color:#895b82}
+footer{text-align:center;padding:25px;color:#995c8e}
+</style>
+</head>
+<body>
+<header>
+<h1>🌸 DRAMA ASIA 🌸</h1>
+<p>Il paradiso dei drama 💜</p>
+<p>Corea • Cina • Giappone • Thailandia • Taiwan</p>
+</header>
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('add')">➕ Aggiungi drama</button>
+<button onclick="show('list')">📺 I miei drama</button>
+</nav>
+<main>
+<section id="home" class="panel">
+<h2>Benvenuta nel tuo mondo! 🌸</h2>
+<p>Il posto speciale dove organizzare tutti i tuoi drama preferiti.</p>
+<p>💗 Segna quelli da vedere, quelli in corso e quelli completati!</p>
+</section>
+<section id="add" class="panel" style="display:none">
+<h2>✨ Aggiungi un drama</h2>
+<input id="name" placeholder="Nome del drama">
+<select id="country">
+<option>Corea 🇰🇷</option><option>Cina 🇨🇳</option>
+<option>Giappone 🇯🇵</option><option>Thailandia 🇹🇭</option><option>Taiwan 🇹🇼</option>
+</select>
+<select id="status">
+<option>Da vedere</option><option>In corso</option><option>Completato</option>
+</select>
+<input id="episodes" type="number" placeholder="Episodi visti">
+<button onclick="addDrama()">Salva drama 💗</button>
+</section>
+<section id="list" class="panel" style="display:none">
+<h2>📚 La mia collezione</h2>
+<div id="dramas"></div>
+</section>
+</main>
+<footer>🌸 DRAMA ASIA • Fatto con amore 💜</footer>
+<script>
+let dramas=JSON.parse(localStorage.getItem('dramas')||'[]');
+function show(id){
+['home','add','list'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');
+if(id==='list')render();
+}
+function addDrama(){
+let name=document.getElementById('name').value.trim();
+if(!name){alert('Inserisci il nome del drama!');return}
+dramas.push({name,country:document.getElementById('country').value,status:document.getElementById('status').value,episodes:document.getElementById('episodes').value||0});
+localStorage.setItem('dramas',JSON.stringify(dramas));
+document.getElementById('name').value='';
+document.getElementById('episodes').value='';
+alert('Drama aggiunto! 🌸');
+show('list');
+}
+function render(){
+let box=document.getElementById('dramas');
+box.innerHTML='';
+if(!dramas.length){box.innerHTML='Ancora nessun drama. Aggiungine uno! 💗';return}
+dramas.forEach((d,i)=>{
+box.innerHTML+=`<div class="drama"><h3>${d.name}</h3><p>${d.country}</p><small>${d.status} • Episodi visti: ${d.episodes}</small><br><button onclick="removeDrama(${i})">Elimina</button></div>`;
+});
+}
+function removeDrama(i){
+dramas.splice(i,1);
+localStorage.setItem('dramas',JSON.stringify(dramas));
+render();
+}
+</script>
+</body>
+</html>
