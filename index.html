@@ -1,57 +1,36 @@
 
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#d85ca5">
 <title>DRAMA ASIA 🌸</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#fff0f8,#eee3ff);
- color:#593052;
-}
-header{
- text-align:center;padding:30px 15px;
- background:linear-gradient(135deg,#d85ca5,#9061bd);
- color:white;border-radius:0 0 30px 30px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#fff0f8,#eee3ff);color:#593052}
+header{text-align:center;padding:30px 15px;background:linear-gradient(135deg,#d85ca5,#9061bd);color:white;border-radius:0 0 30px 30px}
 header h1{margin:0;font-size:32px;letter-spacing:2px}
 header p{margin:10px 0 0}
-main{padding:18px;max-width:650px;margin:auto}
+main{padding:18px;max-width:700px;margin:auto}
 h2{text-align:center;color:#a04487}
-.countries{
- display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
-}
-.country,.action{
- border:0;border-radius:16px;padding:14px 5px;
- background:white;color:#783b76;font-weight:bold;
- box-shadow:0 3px 10px #d9b5d5;
- cursor:pointer;font-size:14px;
-}
-.country:active,.action:active{transform:scale(.97)}
-.panel{
- background:white;padding:18px;border-radius:20px;
- margin-top:20px;box-shadow:0 4px 15px #e4c9e2;
-}
-input,select{
- width:100%;padding:12px;margin:7px 0;
- border:1px solid #e6b9dc;border-radius:10px;
- font-size:15px;background:#fffaff;
-}
-.action{
- background:#a34d91;color:white;width:100%;margin-top:8px;
-}
-.drama{
- padding:12px;margin-top:10px;border-radius:12px;
- background:#fff0f8;border-left:4px solid #c46ba8;
-}
-.drama button{
- border:0;background:#9061bd;color:white;
- padding:7px 10px;border-radius:8px;margin:5px 3px 0 0;
-}
+.panel{background:white;padding:18px;border-radius:20px;margin-top:20px;box-shadow:0 4px 15px #e4c9e2}
+input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #e6b9dc;border-radius:10px;font-size:15px;background:#fffaff}
+button{cursor:pointer;border:0;border-radius:12px;padding:11px;background:#a34d91;color:white;font-weight:bold}
+.action{width:100%;margin-top:8px}
+.countries{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.country{background:white;color:#783b76;box-shadow:0 3px 10px #d9b5d5}
+.country.active{background:#a34d91;color:white}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.result{background:#fff0f8;border-radius:13px;padding:9px;text-align:center}
+.result img{width:100%;height:190px;object-fit:cover;border-radius:9px}
+.result p{font-weight:bold;font-size:14px}
+.result button{width:100%}
+.drama{display:flex;gap:12px;padding:12px;margin-top:12px;border-radius:12px;background:#fff0f8;border-left:4px solid #c46ba8}
+.drama img{width:85px;height:125px;object-fit:cover;border-radius:8px}
+.drama-info{flex:1;min-width:0}
+.drama-info button{margin:5px 3px 0 0;padding:8px;font-size:12px}
 .small{font-size:12px;color:#98718f}
 footer{text-align:center;padding:25px;color:#96618c}
 </style>
@@ -63,17 +42,26 @@ footer{text-align:center;padding:25px;color:#96618c}
 </header>
 <main>
 <h2>🌏 Scegli il tuo Paese</h2>
-<div class="countries">
-<button class="country" onclick="country('Corea 🇰🇷')">🇰🇷 Corea</button>
-<button class="country" onclick="country('Cina 🇨🇳')">🇨🇳 Cina</button>
-<button class="country" onclick="country('Giappone 🇯🇵')">🇯🇵 Giappone</button>
-<button class="country" onclick="country('Thailandia 🇹🇭')">🇹🇭 Thailandia</button>
-<button class="country" onclick="country('Taiwan 🇹🇼')">🇹🇼 Taiwan</button>
-<button class="country" onclick="country('Tutti 🌏')">🌏 Tutti</button>
+<div class="countries" id="countries">
+<button class="country active" onclick="country('Corea 🇰🇷',this)">🇰🇷 Corea</button>
+<button class="country" onclick="country('Cina 🇨🇳',this)">🇨🇳 Cina</button>
+<button class="country" onclick="country('Giappone 🇯🇵',this)">🇯🇵 Giappone</button>
+<button class="country" onclick="country('Thailandia 🇹🇭',this)">🇹🇭 Thailandia</button>
+<button class="country" onclick="country('Taiwan 🇹🇼',this)">🇹🇼 Taiwan</button>
+<button class="country" onclick="country('Tutti 🌏',this)">🌏 Tutti</button>
 </div>
 
 <div class="panel">
-<h2 id="selected">🎬 I miei drama</h2>
+<h2>🔎 Cerca un drama</h2>
+<input id="search" placeholder="Scrivi il titolo del drama...">
+<button class="action" onclick="searchDrama()">🔍 Cerca locandine</button>
+<p class="small" id="message">Cerca un titolo per trovare le locandine disponibili.</p>
+<div class="results" id="results"></div>
+</div>
+
+<div class="panel">
+<h2>💗 Aggiungi alla collezione</h2>
+<p class="small" id="chosen">Nessun drama selezionato. Cerca e scegli una locandina qui sopra.</p>
 <input id="name" placeholder="Nome del drama">
 <input id="episodes" type="number" min="1" placeholder="Numero totale episodi">
 <input id="watched" type="number" min="0" placeholder="Episodi guardati">
@@ -83,67 +71,156 @@ footer{text-align:center;padding:25px;color:#96618c}
 <option value="Completato">🎬 Completato</option>
 <option value="Preferito">❤️ Preferito</option>
 </select>
-<button class="action" onclick="addDrama()">＋ Aggiungi drama</button>
+<button class="action" onclick="addDrama()">＋ Aggiungi alla mia collezione</button>
 </div>
 
 <div class="panel">
-<h2>💗 La mia collezione</h2>
+<h2>🌷 La mia collezione</h2>
 <div id="list"></div>
 </div>
 </main>
 <footer>🌸 DRAMA ASIA · Fatto con amore 💜</footer>
+
 <script>
 let dramas=JSON.parse(localStorage.getItem('dramasAsia')||'[]');
-let current='Tutti 🌏';
+let current='Corea 🇰🇷';
+let selectedImage='';
+let selectedTitle='';
 
-function country(c){
+function country(c,btn){
  current=c;
- document.getElementById('selected').textContent=c;
+ document.querySelectorAll('.country').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
  render();
 }
-function save(){
- localStorage.setItem('dramasAsia',JSON.stringify(dramas));
- render();
+
+async function searchDrama(){
+ const q=document.getElementById('search').value.trim();
+ const msg=document.getElementById('message');
+ const results=document.getElementById('results');
+ results.innerHTML='';
+ selectedImage='';
+ selectedTitle='';
+ document.getElementById('chosen').textContent='Nessun drama selezionato.';
+ if(!q){msg.textContent='Scrivi prima il nome di un drama!';return;}
+ msg.textContent='🌸 Sto cercando le locandine...';
+ try{
+  const response=await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q));
+  if(!response.ok)throw new Error('Errore');
+  const data=await response.json();
+  if(!data.length){msg.textContent='Nessun risultato trovato. Prova un altro titolo.';return;}
+  msg.textContent='Scegli una locandina tra i risultati:';
+  data.slice(0,12).forEach(item=>{
+   const show=item.show;
+   const card=document.createElement('div');
+   card.className='result';
+   const img=document.createElement('img');
+   img.src=show.image?.medium||'';
+   img.alt=show.name;
+   if(!show.image)img.style.display='none';
+   const title=document.createElement('p');
+   title.textContent=show.name;
+   const button=document.createElement('button');
+   button.textContent='💗 Scegli';
+   button.onclick=()=>{
+    selectedTitle=show.name;
+    selectedImage=show.image?.original||show.image?.medium||'';
+    document.getElementById('name').value=show.name;
+    document.getElementById('chosen').textContent='🌸 Selezionato: '+show.name;
+    document.getElementById('results').querySelectorAll('button').forEach(b=>b.textContent='Scegli');
+    button.textContent='✓ Selezionato';
+   };
+   card.append(img,title,button);
+   results.appendChild(card);
+  });
+ }catch(e){
+  msg.textContent='Non riesco a collegarmi al catalogo. Controlla la connessione e riprova.';
+ }
 }
+
 function addDrama(){
- let name=document.getElementById('name').value.trim();
- if(!name){alert('Inserisci il nome del drama!');return;}
+ const name=document.getElementById('name').value.trim();
+ if(!name){alert('Inserisci o scegli un drama!');return;}
+ const episodes=Math.max(0,Number(document.getElementById('episodes').value)||0);
+ const watched=Math.min(episodes||Infinity,Math.max(0,Number(document.getElementById('watched').value)||0));
  dramas.push({
- id:Date.now(),name:name,
- country:current,
- episodes:document.getElementById('episodes').value||0,
- watched:document.getElementById('watched').value||0,
- status:document.getElementById('status').value
+  id:Date.now(),name,country:current,
+  episodes,watched,
+  status:document.getElementById('status').value,
+  image:selectedImage
  });
+ localStorage.setItem('dramasAsia',JSON.stringify(dramas));
  document.getElementById('name').value='';
  document.getElementById('episodes').value='';
  document.getElementById('watched').value='';
- save();
+ document.getElementById('chosen').textContent='Drama aggiunto! 💗';
+ selectedImage='';
+ selectedTitle='';
+ render();
 }
+
 function update(id){
- let d=dramas.find(x=>x.id===id);
- let n=prompt('Quanti episodi hai guardato?',d.watched);
- if(n!==null){d.watched=Math.max(0,Number(n));save();}
+ const d=dramas.find(x=>x.id===id);
+ const n=prompt('Quanti episodi hai guardato?',d.watched);
+ if(n!==null&&!isNaN(n)){
+  d.watched=Math.max(0,Math.min(d.episodes||Infinity,Number(n)));
+  localStorage.setItem('dramasAsia',JSON.stringify(dramas));
+  render();
+ }
+}
+function changeStatus(id){
+ const d=dramas.find(x=>x.id===id);
+ const s=prompt('Scrivi: Da vedere, In visione, Completato oppure Preferito',d.status);
+ if(['Da vedere','In visione','Completato','Preferito'].includes(s)){
+  d.status=s;
+  localStorage.setItem('dramasAsia',JSON.stringify(dramas));
+  render();
+ }
 }
 function removeDrama(id){
  if(confirm('Vuoi eliminare questo drama?')){
- dramas=dramas.filter(x=>x.id!==id);save();
+  dramas=dramas.filter(x=>x.id!==id);
+  localStorage.setItem('dramasAsia',JSON.stringify(dramas));
+  render();
  }
 }
 function render(){
- let filtered=current==='Tutti 🌏'?dramas:dramas.filter(d=>d.country===current);
- document.getElementById('list').innerHTML=filtered.length?
- filtered.map(d=>`
- <div class="drama">
- <b>${escapeHTML(d.name)}</b><br>
- <span class="small">${escapeHTML(d.country)} · ${escapeHTML(d.status)}</span><br>
- Episodi: ${d.watched}/${d.episodes}
- <br><button onclick="update(${d.id})">✏️ Aggiorna episodi</button>
- <button onclick="removeDrama(${d.id})">🗑️ Elimina</button>
- </div>`).join(''):'<p>Ancora nessun drama. Aggiungine uno! 🌸</p>';
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const filtered=current==='Tutti 🌏'?dramas:dramas.filter(d=>d.country===current);
+ const list=document.getElementById('list');
+ list.innerHTML='';
+ if(!filtered.length){list.textContent='Ancora nessun drama. Aggiungine uno! 🌸';return;}
+ filtered.forEach(d=>{
+  const card=document.createElement('div');
+  card.className='drama';
+  if(d.image){
+   const img=document.createElement('img');
+   img.src=d.image;
+   img.alt=d.name;
+   card.appendChild(img);
+  }
+  const info=document.createElement('div');
+  info.className='drama-info';
+  const name=document.createElement('b');
+  name.textContent=d.name;
+  const details=document.createElement('p');
+  details.className='small';
+  details.textContent=d.country+' · '+d.status;
+  const count=document.createElement('p');
+  count.textContent='Episodi: '+d.watched+'/'+d.episodes;
+  info.append(name,details,count);
+  const updateBtn=document.createElement('button');
+  updateBtn.textContent='✏️ Episodi';
+  updateBtn.onclick=()=>update(d.id);
+  const statusBtn=document.createElement('button');
+  statusBtn.textContent='⭐ Stato';
+  statusBtn.onclick=()=>changeStatus(d.id);
+  const deleteBtn=document.createElement('button');
+  deleteBtn.textContent='🗑️';
+  deleteBtn.onclick=()=>removeDrama(d.id);
+  info.append(updateBtn,statusBtn,deleteBtn);
+  card.appendChild(info);
+  list.appendChild(card);
+ });
 }
 render();
 </script>
