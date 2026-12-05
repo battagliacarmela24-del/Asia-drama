@@ -6,42 +6,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#d85ca5">
 <title>DRAMA ASIA 🌸</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#fff0f8,#eee3ff);color:#593052}
-header{text-align:center;padding:30px 15px;background:linear-gradient(135deg,#d85ca5,#9061bd);color:white;border-radius:0 0 30px 30px}
-header h1{margin:0;font-size:32px;letter-spacing:2px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#fff0f8,#eee3ff);
+ color:#593052;
+}
+header{
+ text-align:center;
+ padding:30px 15px;
+ background:linear-gradient(135deg,#d85ca5,#9061bd);
+ color:white;
+ border-radius:0 0 30px 30px;
+}
+header h1{margin:0;font-size:30px;letter-spacing:2px}
 header p{margin:10px 0}
-main{padding:18px;max-width:720px;margin:auto}
+main{padding:16px;max-width:760px;margin:auto}
 h2{text-align:center;color:#a04487}
-.panel{background:white;padding:18px;border-radius:20px;margin-top:20px;box-shadow:0 4px 15px #e4c9e2}
-input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #e6b9dc;border-radius:10px;font-size:15px;background:#fffaff}
-button{cursor:pointer;border:0;border-radius:12px;padding:11px;background:#a34d91;color:white;font-weight:bold}
+h3{color:#963e85}
+.panel{
+ background:white;padding:17px;border-radius:20px;
+ margin-top:18px;box-shadow:0 4px 15px #e4c9e2;
+}
+input,select{
+ width:100%;padding:12px;margin:7px 0;
+ border:1px solid #e6b9dc;border-radius:10px;
+ font-size:15px;background:#fffaff;color:#593052;
+}
+button{
+ cursor:pointer;border:0;border-radius:12px;
+ padding:11px;background:#a34d91;color:white;
+ font-weight:bold;margin:4px;
+}
+button:active{transform:scale(.97)}
 .action{width:100%;margin-top:8px}
-.countries{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.country{background:white;color:#783b76;box-shadow:0 3px 10px #d9b5d5}
+.countries{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.country{background:white;color:#783b76}
 .country.active{background:#a34d91;color:white}
-.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
-.result{background:#fff0f8;border-radius:13px;padding:9px;text-align:center}
-.result img{width:100%;height:190px;object-fit:cover;border-radius:9px}
+.results{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;margin-top:15px;
+}
+.result{
+ background:#fff0f8;border-radius:13px;
+ padding:9px;text-align:center;min-width:0;
+}
+.result img{
+ width:100%;height:190px;object-fit:cover;border-radius:9px;
+}
 .result p{font-weight:bold;font-size:14px}
 .result button{width:100%}
-.drama{display:flex;gap:12px;padding:12px;margin-top:12px;border-radius:12px;background:#fff0f8;border-left:4px solid #c46ba8;cursor:pointer}
-.drama img{width:95px;height:140px;object-fit:cover;border-radius:8px}
-.drama-info{flex:1;min-width:0}
-.drama-info button{margin:5px 3px 0 0;padding:8px;font-size:12px}
+.drama{
+ display:flex;gap:12px;padding:12px;margin-top:12px;
+ border-radius:12px;background:#fff0f8;
+ border-left:4px solid #c46ba8;
+}
+.drama img{
+ width:95px;height:140px;object-fit:cover;
+ border-radius:8px;flex-shrink:0;
+}
+.drama-info{flex:1;min-width:0;overflow-wrap:anywhere}
+.drama-info button{padding:8px;font-size:12px}
 .small{font-size:12px;color:#98718f}
-.details{background:#fff0f8;border-radius:13px;padding:12px;margin-top:12px}
-.details img{width:125px;max-height:185px;object-fit:cover;border-radius:10px;display:block;margin:auto}
-.details h3{text-align:center;color:#963e85}
+.details{
+ background:#fff0f8;border-radius:13px;
+ padding:12px;margin-top:12px;
+}
+.details img{
+ width:125px;max-height:185px;object-fit:cover;
+ border-radius:10px;display:block;margin:auto;
+}
+.details h3{text-align:center}
 .details p{line-height:1.5;overflow-wrap:anywhere}
-dialog{border:0;border-radius:18px;max-width:90%;width:480px;background:white;color:#593052;padding:20px;max-height:85vh;overflow:auto}
-dialog::backdrop{background:#43203a99}
-dialog img{max-width:100%;max-height:240px;object-fit:contain;display:block;margin:auto;border-radius:10px}
-dialog h2{text-align:center}
+.cal-card{
+ background:#fff0f8;border-radius:13px;
+ padding:13px;margin:12px 0;
+ border-left:4px solid #c46ba8;
+}
+.cal-card p{margin:8px 0}
+.cal-small{font-size:13px;color:#8d6485}
+.episode{
+ background:white;border-radius:10px;
+ padding:9px;margin:7px 0;
+}
+.section-title{text-align:center;color:#a04487}
 footer{text-align:center;padding:25px;color:#96618c}
+dialog{
+ border:0;border-radius:18px;max-width:90%;
+ width:480px;background:white;color:#593052;
+ padding:20px;max-height:85vh;overflow:auto;
+}
+dialog::backdrop{background:#43203a99}
+dialog img{
+ max-width:100%;max-height:240px;
+ object-fit:contain;display:block;margin:auto;
+ border-radius:10px;
+}
+dialog h2{text-align:center}
+@media(max-width:380px){
+ .countries{grid-template-columns:repeat(2,1fr)}
+ .drama img{width:78px;height:120px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -50,455 +123,851 @@ footer{text-align:center;padding:25px;color:#96618c}
 </header>
 
 <main>
+
 <h2>🌏 Scegli il tuo Paese</h2>
+
 <div class="countries" id="countries">
-<button class="country active" onclick="country('Corea 🇰🇷',this)">🇰🇷 Corea</button>
-<button class="country" onclick="country('Cina 🇨🇳',this)">🇨🇳 Cina</button>
-<button class="country" onclick="country('Giappone 🇯🇵',this)">🇯🇵 Giappone</button>
-<button class="country" onclick="country('Thailandia 🇹🇭',this)">🇹🇭 Thailandia</button>
-<button class="country" onclick="country('Taiwan 🇹🇼',this)">🇹🇼 Taiwan</button>
-<button class="country" onclick="country('Tutti 🌏',this)">🌏 Tutti</button>
+<button class="country active" data-country="Corea 🇰🇷">🇰🇷 Corea</button>
+<button class="country" data-country="Cina 🇨🇳">🇨🇳 Cina</button>
+<button class="country" data-country="Giappone 🇯🇵">🇯🇵 Giappone</button>
+<button class="country" data-country="Thailandia 🇹🇭">🇹🇭 Thailandia</button>
+<button class="country" data-country="Taiwan 🇹🇼">🇹🇼 Taiwan</button>
+<button class="country" data-country="Tutti 🌏">🌏 Tutti</button>
 </div>
+
+<!-- RICERCA -->
 
 <div class="panel">
 <h2>🔎 Cerca un drama</h2>
 <input id="search" placeholder="Scrivi il titolo del drama...">
-<button class="action" onclick="searchDrama()">🔍 Cerca locandine</button>
+<button class="action" id="searchButton">🔍 Cerca locandine</button>
 <p class="small" id="message">Cerca un titolo per trovare i drama disponibili.</p>
 <div class="results" id="results"></div>
 <div id="preview"></div>
 </div>
+
+<!-- COLLEZIONE -->
 
 <div class="panel">
 <h2>💗 La mia collezione</h2>
 <div id="list"></div>
 </div>
 
+<!-- PREFERITI -->
+
 <div class="panel">
 <h2>❤️ I miei preferiti</h2>
 <div id="favorites"></div>
 </div>
+
+<!-- CALENDARIO -->
+
+<section id="calendarAsia">
+
+<div class="panel">
+<h2>📅 DRAMA IN USCITA 🌸</h2>
+<p style="text-align:center">
+Non perdere nemmeno una puntata! 💗
+</p>
+
+<h3 class="section-title">💗 Aggiungi un drama</h3>
+
+<input id="calTitle" placeholder="Titolo del drama">
+
+<select id="calCountry">
+<option>Corea 🇰🇷</option>
+<option>Cina 🇨🇳</option>
+<option>Giappone 🇯🇵</option>
+<option>Thailandia 🇹🇭</option>
+<option>Taiwan 🇹🇼</option>
+</select>
+
+<select id="calStatus">
+<option value="upcoming">🌸 In arrivo</option>
+<option value="airing">💗 Già in onda</option>
+</select>
+
+<label>📅 Data di debutto</label>
+<input id="calPremiere" type="date">
+
+<button class="action" id="addCalendarButton">
+➕ Aggiungi al calendario
+</button>
+</div>
+
+<div class="panel">
+<h3 class="section-title">🌸 Prossimamente</h3>
+<div id="calUpcoming"></div>
+</div>
+
+<div class="panel">
+<h3 class="section-title">💗 Drama già in onda</h3>
+<div id="calAiring"></div>
+</div>
+
+<div class="panel">
+<h3 class="section-title">🗓️ Tutte le prossime puntate</h3>
+<div id="allEpisodes"></div>
+</div>
+
+</section>
+
 </main>
 
-<footer>🌸 DRAMA ASIA · Fatto con amore 💜</footer>
+<footer>
+🌸 DRAMA ASIA · Fatto con amore 💜
+<br><br>
+<button id="shareButton">💌 CONDIVIDI CON LE AMICHE</button>
+</footer>
 
 <script>
-const STORAGE_KEY = 'dramasAsia';
+/* =========================
+   COLLEZIONE DRAMA
+========================= */
 
-function loadDramas(){
-  try{
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const data = saved ? JSON.parse(saved) : [];
-    return Array.isArray(data) ? data : [];
-  }catch(error){
-    console.error('Errore caricamento:',error);
-    return [];
-  }
+const STORAGE_KEY='dramasAsia';
+const CAL_KEY='dramaAsiaCalendar';
+
+function readStorage(key){
+ try{
+  const data=JSON.parse(localStorage.getItem(key)||'[]');
+  return Array.isArray(data)?data:[];
+ }catch(e){
+  return [];
+ }
 }
 
-let dramas = loadDramas();
-let current = 'Corea 🇰🇷';
-let selected = null;
+let dramas=readStorage(STORAGE_KEY);
+let calendarDramas=readStorage(CAL_KEY);
+
+let current='Corea 🇰🇷';
+let selected=null;
 
 function save(){
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(dramas));
-    const check = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
-    if(!Array.isArray(check)) throw new Error('Verifica salvataggio fallita');
-    render();
-    return true;
-  }catch(error){
-    console.error('Errore salvataggio:',error);
-    alert('⚠️ Non è stato possibile salvare le modifiche. Controlla lo spazio disponibile e le impostazioni del browser.');
-    return false;
-  }
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(dramas));
+  render();
+  return true;
+ }catch(e){
+  alert('⚠️ Problema durante il salvataggio.');
+  return false;
+ }
 }
 
-function country(c,btn){
-  current=c;
+function saveCalendar(){
+ try{
+  localStorage.setItem(CAL_KEY,JSON.stringify(calendarDramas));
+  renderCalendar();
+  return true;
+ }catch(e){
+  alert('⚠️ Problema durante il salvataggio del calendario.');
+  return false;
+ }
+}
+
+/* PAESE */
+
+document.querySelectorAll('.country').forEach(button=>{
+ button.addEventListener('click',()=>{
+  current=button.dataset.country;
   document.querySelectorAll('.country').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-}
+  button.classList.add('active');
+ });
+});
 
-function safe(text){
-  const temp=document.createElement('div');
-  temp.innerHTML=String(text||'');
-  temp.querySelectorAll('script,style,iframe').forEach(el=>el.remove());
-  return temp.textContent.trim();
-}
+/* RICERCA */
+
+document.getElementById('searchButton').onclick=searchDrama;
+
+document.getElementById('search').addEventListener('keydown',e=>{
+ if(e.key==='Enter')searchDrama();
+});
 
 async function searchDrama(){
-  const q=document.getElementById('search').value.trim();
-  const msg=document.getElementById('message');
-  const results=document.getElementById('results');
-  results.innerHTML='';
-  document.getElementById('preview').innerHTML='';
-  selected=null;
+ const q=document.getElementById('search').value.trim();
+ const msg=document.getElementById('message');
+ const results=document.getElementById('results');
 
-  if(!q){
-    msg.textContent='Scrivi prima il nome di un drama!';
-    return;
+ results.innerHTML='';
+ document.getElementById('preview').innerHTML='';
+ selected=null;
+
+ if(!q){
+  msg.textContent='Scrivi prima il nome di un drama!';
+  return;
+ }
+
+ msg.textContent='🌸 Sto cercando...';
+
+ try{
+  const response=await fetch(
+   'https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q)
+  );
+
+  if(!response.ok)throw new Error();
+
+  const data=await response.json();
+
+  if(!data.length){
+   msg.textContent='Nessun risultato trovato. Prova un altro titolo.';
+   return;
   }
 
-  msg.textContent='🌸 Sto cercando...';
+  msg.textContent='Scegli il drama che vuoi conoscere:';
 
-  try{
-    const response=await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q));
-    if(!response.ok)throw new Error();
-    const data=await response.json();
+  data.slice(0,12).forEach(item=>{
+   const show=item.show;
+   const card=document.createElement('div');
+   card.className='result';
 
-    if(!data.length){
-      msg.textContent='Nessun risultato trovato. Prova un altro titolo.';
-      return;
-    }
+   if(show.image){
+    const img=document.createElement('img');
+    img.src=show.image.medium||show.image.original||'';
+    img.alt=show.name;
+    card.appendChild(img);
+   }
 
-    msg.textContent='Scegli il drama che vuoi conoscere:';
+   const title=document.createElement('p');
+   title.textContent=show.name;
 
-    data.slice(0,12).forEach(item=>{
-      const show=item.show;
-      const card=document.createElement('div');
-      card.className='result';
+   const button=document.createElement('button');
+   button.textContent='💗 Scopri';
+   button.onclick=()=>loadDetails(show.id);
 
-      if(show.image){
-        const img=document.createElement('img');
-        img.alt=show.name;
-        img.src=show.image.medium||show.image.original||'';
-        card.appendChild(img);
-      }
+   card.append(title,button);
+   results.appendChild(card);
+  });
 
-      const title=document.createElement('p');
-      title.textContent=show.name;
-
-      const button=document.createElement('button');
-      button.textContent='💗 Scopri';
-      button.onclick=()=>loadDetails(show.id);
-
-      card.append(title,button);
-      results.appendChild(card);
-    });
-  }catch(error){
-    msg.textContent='Problema di connessione. Controlla Internet e riprova.';
-  }
+ }catch(e){
+  msg.textContent='Problema di connessione. Controlla Internet e riprova.';
+ }
 }
+
+/* SCHEDA DRAMA */
 
 async function loadDetails(id){
-  const preview=document.getElementById('preview');
-  preview.innerHTML='<p>🌸 Sto preparando la scheda...</p>';
+ const preview=document.getElementById('preview');
+ preview.textContent='🌸 Sto preparando la scheda...';
 
-  try{
-    const response=await fetch('https://api.tvmaze.com/shows/'+id+'?embed[]=cast&embed[]=episodes');
-    if(!response.ok)throw new Error();
+ try{
+  const response=await fetch(
+   'https://api.tvmaze.com/shows/'+id+'?_embed[]=cast&_embed[]=episodes'
+  );
 
-    const show=await response.json();
-    const cast=(show._embedded?.cast||[]).slice(0,8).map(x=>x.person.name).join(', ');
+  if(!response.ok)throw new Error();
 
-    selected={
-      name:show.name,
-      image:show.image?.original||show.image?.medium||'',
-      summary:safe(show.summary)||'Trama non disponibile nel catalogo.',
-      year:show.premiered?show.premiered.slice(0,4):'Non disponibile',
-      episodes:show._embedded?.episodes?.length||0,
-      cast:cast||'Informazioni sul cast non disponibili',
-      genres:(show.genres||[]).join(', ')||'Non indicato',
-      language:show.language||'Non indicata'
-    };
+  const show=await response.json();
 
-    preview.innerHTML='';
-    const box=document.createElement('div');
-    box.className='details';
+  const cast=(show._embedded?.cast||[])
+   .slice(0,8).map(x=>x.person.name).join(', ');
 
-    if(selected.image){
-      const img=document.createElement('img');
-      img.src=selected.image;
-      img.alt=selected.name;
-      box.appendChild(img);
-    }
+  const template=document.createElement('div');
+  template.className='details';
 
-    const title=document.createElement('h3');
-    title.textContent='🌸 '+selected.name;
-
-    const info=document.createElement('p');
-    info.textContent='📅 Anno: '+selected.year+' | 🎬 Episodi: '+(selected.episodes||'Non indicati');
-
-    const genres=document.createElement('p');
-    genres.textContent='🎭 Genere: '+selected.genres;
-
-    const actors=document.createElement('p');
-    actors.textContent='⭐ Attori: '+selected.cast;
-
-    const language=document.createElement('p');
-    language.textContent='🗣️ Lingua: '+selected.language;
-
-    const heading=document.createElement('b');
-    heading.textContent='📖 Trama';
-
-    const plot=document.createElement('p');
-    plot.textContent=selected.summary;
-
-    const rating=document.createElement('select');
-    rating.id='newRating';
-    rating.innerHTML='<option value="0">Il mio voto</option>'+
-      Array.from({length:10},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'/10 ⭐</option>').join('');
-
-    const add=document.createElement('button');
-    add.className='action';
-    add.textContent='❤️ Aggiungi alla mia collezione';
-    add.onclick=addDrama;
-
-    box.append(title,info,genres,actors,language,heading,plot,rating,add);
-    preview.appendChild(box);
-  }catch(error){
-    preview.textContent='Non riesco a caricare la scheda. Riprova tra poco.';
-  }
-}
-
-function addDrama(){
-  if(!selected)return;
-
-  const existing=dramas.find(d=>d.name.toLowerCase()===selected.name.toLowerCase());
-  if(existing){
-    alert('Questo drama è già nella tua collezione!');
-    return;
-  }
-
-  const rating=Number(document.getElementById('newRating').value)||0;
-
-  const newDrama={
-    id:Date.now(),
-    name:selected.name,
-    country:current,
-    episodes:selected.episodes||0,
-    watched:0,
-    status:'Da vedere',
-    image:selected.image,
-    summary:selected.summary,
-    year:selected.year,
-    cast:selected.cast,
-    genres:selected.genres,
-    rating:rating,
-    favorite:false
+  selected={
+   name:show.name,
+   image:show.image?.original||show.image?.medium||'',
+   summary:cleanSummary(show.summary)||'Trama non disponibile nel catalogo.',
+   year:show.premiered?show.premiered.slice(0,4):'Non disponibile',
+   episodes:show._embedded?.episodes?.length||0,
+   cast:cast||'Informazioni non disponibili',
+   genres:(show.genres||[]).join(', ')||'Non indicato',
+   language:show.language||'Non indicata'
   };
 
-  dramas.push(newDrama);
-
-  if(save()){
-    document.getElementById('preview').innerHTML='<p>💗 Drama aggiunto alla tua collezione!</p>';
-    selected=null;
-  }else{
-    dramas.pop();
+  if(selected.image){
+   const img=document.createElement('img');
+   img.src=selected.image;
+   img.alt=selected.name;
+   template.appendChild(img);
   }
+
+  const title=document.createElement('h3');
+  title.textContent='🌸 '+selected.name;
+
+  const info=document.createElement('p');
+  info.textContent='📅 Anno: '+selected.year+
+   ' | 🎬 Episodi: '+(selected.episodes||'Non indicati');
+
+  const genres=document.createElement('p');
+  genres.textContent='🎭 Genere: '+selected.genres;
+
+  const actors=document.createElement('p');
+  actors.textContent='⭐ Attori: '+selected.cast;
+
+  const language=document.createElement('p');
+  language.textContent='🗣️ Lingua: '+selected.language;
+
+  const heading=document.createElement('b');
+  heading.textContent='📖 Trama';
+
+  const plot=document.createElement('p');
+  plot.textContent=selected.summary;
+
+  const rating=document.createElement('select');
+  rating.id='newRating';
+
+  const option=document.createElement('option');
+  option.value='0';
+  option.textContent='Il mio voto';
+  rating.appendChild(option);
+
+  for(let i=1;i<=10;i++){
+   const opt=document.createElement('option');
+   opt.value=i;
+   opt.textContent=i+'/10 ⭐';
+   rating.appendChild(opt);
+  }
+
+  const add=document.createElement('button');
+  add.className='action';
+  add.textContent='❤️ Aggiungi alla mia collezione';
+  add.onclick=addDrama;
+
+  template.append(title,info,genres,actors,language,heading,plot,rating,add);
+
+  preview.innerHTML='';
+  preview.appendChild(template);
+
+ }catch(e){
+  preview.textContent='Non riesco a caricare la scheda. Riprova.';
+ }
 }
 
+function cleanSummary(html){
+ if(!html)return '';
+ const temp=document.createElement('div');
+ temp.innerHTML=html;
+ return temp.textContent.trim();
+}
+
+/* AGGIUNTA */
+
+function addDrama(){
+ if(!selected)return;
+
+ const existing=dramas.find(
+  d=>d.name.toLowerCase()===selected.name.toLowerCase()
+ );
+
+ if(existing){
+  alert('Questo drama è già nella tua collezione!');
+  return;
+ }
+
+ const rating=Number(document.getElementById('newRating').value)||0;
+
+ const newDrama={
+  id:Date.now(),
+  name:selected.name,
+  country:current,
+  episodes:selected.episodes||0,
+  watched:0,
+  status:'Da vedere',
+  image:selected.image,
+  summary:selected.summary,
+  year:selected.year,
+  cast:selected.cast,
+  genres:selected.genres,
+  rating:rating,
+  favorite:false
+ };
+
+ dramas.push(newDrama);
+
+ if(save()){
+  document.getElementById('preview').textContent=
+   '💗 Drama aggiunto alla tua collezione!';
+  selected=null;
+ }else{
+  dramas.pop();
+ }
+}
+
+/* MODIFICHE DRAMA */
+
 function update(id){
-  const d=dramas.find(x=>x.id===id);
-  if(!d)return;
+ const d=dramas.find(x=>x.id===id);
+ if(!d)return;
 
-  const n=prompt('Quanti episodi hai guardato?',d.watched||0);
-  if(n===null)return;
+ const n=prompt('Quanti episodi hai guardato?',d.watched||0);
+ if(n===null)return;
 
-  if(n.trim()===''||!Number.isFinite(Number(n))||Number(n)<0){
-    alert('Inserisci un numero valido di episodi.');
-    return;
-  }
+ if(n.trim()===''||!Number.isFinite(Number(n))||Number(n)<0){
+  alert('Inserisci un numero valido.');
+  return;
+ }
 
-  const old=d.watched;
-  d.watched=Math.max(0,Math.min(d.episodes||Infinity,Number(n)));
-  if(!save())d.watched=old;
+ const old=d.watched;
+ d.watched=Math.max(0,Math.min(d.episodes||Infinity,Number(n)));
+
+ if(!save())d.watched=old;
 }
 
 function changeStatus(id){
-  const d=dramas.find(x=>x.id===id);
-  if(!d)return;
+ const d=dramas.find(x=>x.id===id);
+ if(!d)return;
 
-  const s=prompt('Scrivi: Da vedere, In visione oppure Completato',d.status);
-  if(s===null)return;
+ const s=prompt(
+  'Scrivi: Da vedere, In visione oppure Completato',
+  d.status
+ );
 
-  const status=s.trim();
-  if(!['Da vedere','In visione','Completato'].includes(status)){
-    alert('Scegli uno di questi stati: Da vedere, In visione oppure Completato.');
-    return;
-  }
+ if(s===null)return;
 
-  const old=d.status;
-  d.status=status;
-  if(!save())d.status=old;
+ const status=s.trim();
+
+ if(!['Da vedere','In visione','Completato'].includes(status)){
+  alert('Stato non valido.');
+  return;
+ }
+
+ const old=d.status;
+ d.status=status;
+ if(!save())d.status=old;
 }
 
 function rateDrama(id){
-  const d=dramas.find(x=>x.id===id);
-  if(!d)return;
+ const d=dramas.find(x=>x.id===id);
+ if(!d)return;
 
-  const n=prompt('Il tuo voto da 1 a 10',d.rating||'');
-  if(n===null)return;
+ const n=prompt('Il tuo voto da 1 a 10',d.rating||'');
+ if(n===null)return;
 
-  if(n.trim()===''||!Number.isFinite(Number(n))||Number(n)<1||Number(n)>10){
-    alert('Inserisci un voto da 1 a 10.');
-    return;
-  }
+ if(n.trim()===''||!Number.isFinite(Number(n))||
+ Number(n)<1||Number(n)>10){
+  alert('Inserisci un voto da 1 a 10.');
+  return;
+ }
 
-  const old=d.rating;
-  d.rating=Number(n);
-  if(!save())d.rating=old;
+ const old=d.rating;
+ d.rating=Number(n);
+ if(!save())d.rating=old;
 }
 
 function favorite(id){
-  const d=dramas.find(x=>x.id===id);
-  if(!d)return;
+ const d=dramas.find(x=>x.id===id);
+ if(!d)return;
 
-  const old=d.favorite;
-  d.favorite=!d.favorite;
-  if(!save())d.favorite=old;
+ const old=d.favorite;
+ d.favorite=!d.favorite;
+ if(!save())d.favorite=old;
 }
 
 function removeDrama(id){
-  if(!confirm('Vuoi eliminare questo drama?'))return;
+ if(!confirm('Vuoi eliminare questo drama?'))return;
 
-  const old=dramas;
-  dramas=dramas.filter(x=>x.id!==id);
-  if(!save())dramas=old;
+ const old=dramas;
+ dramas=dramas.filter(x=>x.id!==id);
+ if(!save())dramas=old;
 }
+
+/* DETTAGLI COLLEZIONE */
 
 function openDrama(d){
-  const dialog=document.createElement('dialog');
-  const heading=document.createElement('h2');
-  heading.textContent=d.name;
+ const dialog=document.createElement('dialog');
+ const heading=document.createElement('h2');
+ heading.textContent=d.name;
 
-  if(d.image){
-    const image=document.createElement('img');
-    image.src=d.image;
-    image.alt=d.name;
-    dialog.appendChild(image);
-  }
+ if(d.image){
+  const img=document.createElement('img');
+  img.src=d.image;
+  img.alt=d.name;
+  dialog.appendChild(img);
+ }
 
-  const description=[
-    '🌏 Paese: '+(d.country||'Non indicato'),
-    '📅 Anno: '+(d.year||'Non indicato'),
-    '📺 Stato: '+(d.status||'Non indicato'),
-    '🎬 Episodi: '+(d.watched||0)+'/'+(d.episodes||0),
-    '⭐ Voto: '+(d.rating?d.rating+'/10':'Non ancora votato'),
-    '🎭 Genere: '+(d.genres||'Non indicato'),
-    '⭐ Attori: '+(d.cast||'Non indicati'),
-    '📖 Trama: '+(d.summary||'Nessuna trama disponibile.')
-  ];
+ const descriptions=[
+  '🌏 Paese: '+(d.country||'Non indicato'),
+  '📅 Anno: '+(d.year||'Non indicato'),
+  '📺 Stato: '+(d.status||'Non indicato'),
+  '🎬 Episodi: '+(d.watched||0)+'/'+(d.episodes||0),
+  '⭐ Voto: '+(d.rating?d.rating+'/10':'Non ancora votato'),
+  '🎭 Genere: '+(d.genres||'Non indicato'),
+  '⭐ Attori: '+(d.cast||'Non indicati'),
+  '📖 Trama: '+(d.summary||'Nessuna trama disponibile.')
+ ];
 
-  const details=document.createElement('div');
-  description.forEach(item=>{
-    const p=document.createElement('p');
-    p.textContent=item;
-    details.appendChild(p);
-  });
+ const details=document.createElement('div');
 
-  const close=document.createElement('button');
-  close.textContent='💗 Chiudi';
-  close.onclick=()=>dialog.close();
+ descriptions.forEach(item=>{
+  const p=document.createElement('p');
+  p.textContent=item;
+  details.appendChild(p);
+ });
 
-  dialog.append(heading,details,close);
-  document.body.appendChild(dialog);
-  dialog.addEventListener('close',()=>dialog.remove());
-  dialog.showModal();
+ const close=document.createElement('button');
+ close.textContent='💗 Chiudi';
+ close.onclick=()=>dialog.close();
+
+ dialog.append(heading,details,close);
+ document.body.appendChild(dialog);
+
+ dialog.addEventListener('close',()=>dialog.remove());
+ dialog.showModal();
 }
+
+/* CREAZIONE SCHEDE */
 
 function makeCard(d){
-  const card=document.createElement('div');
-  card.className='drama';
+ const card=document.createElement('div');
+ card.className='drama';
 
-  if(d.image){
-    const img=document.createElement('img');
-    img.src=d.image;
-    img.alt=d.name;
-    card.appendChild(img);
-  }
+ if(d.image){
+  const img=document.createElement('img');
+  img.src=d.image;
+  img.alt=d.name;
+  card.appendChild(img);
+ }
 
-  const info=document.createElement('div');
-  info.className='drama-info';
+ const info=document.createElement('div');
+ info.className='drama-info';
 
-  const title=document.createElement('b');
-  title.textContent=d.name;
+ const title=document.createElement('b');
+ title.textContent=d.name;
 
-  const meta=document.createElement('p');
-  meta.className='small';
-  meta.textContent=(d.country||'')+' · '+(d.status||'Da vedere')+' · '+(d.year||'');
+ const meta=document.createElement('p');
+ meta.className='small';
+ meta.textContent=(d.country||'')+' · '+(d.status||'Da vedere')+' · '+(d.year||'');
 
-  const episodes=document.createElement('p');
-  episodes.textContent='🎬 Episodi: '+(d.watched||0)+'/'+(d.episodes||0);
+ const episodes=document.createElement('p');
+ episodes.textContent='🎬 Episodi: '+(d.watched||0)+'/'+(d.episodes||0);
 
-  const rating=document.createElement('p');
-  rating.textContent='⭐ Il mio voto: '+(d.rating?d.rating+'/10':'Non ancora votato');
+ const rating=document.createElement('p');
+ rating.textContent='⭐ Il mio voto: '+(d.rating?d.rating+'/10':'Non ancora votato');
 
-  info.append(title,meta,episodes,rating);
+ info.append(title,meta,episodes,rating);
 
-  const buttons=[
-    ['✏️ Episodi',()=>update(d.id)],
-    ['⭐ Stato',()=>changeStatus(d.id)],
-    ['🌟 Voto',()=>rateDrama(d.id)],
-    [d.favorite?'💔 Togli dai preferiti':'❤️ Preferito',()=>favorite(d.id)],
-    ['🗑️ Elimina',()=>removeDrama(d.id)]
-  ];
+ const buttons=[
+  ['✏️ Episodi',()=>update(d.id)],
+  ['⭐ Stato',()=>changeStatus(d.id)],
+  ['🌟 Voto',()=>rateDrama(d.id)],
+  [d.favorite?'💔 Togli dai preferiti':'❤️ Preferito',()=>favorite(d.id)],
+  ['🗑️ Elimina',()=>removeDrama(d.id)]
+ ];
 
-  buttons.forEach(([label,action])=>{
-    const b=document.createElement('button');
-    b.textContent=label;
-    b.onclick=event=>{
-      event.stopPropagation();
-      action();
-    };
-    info.appendChild(b);
-  });
+ buttons.forEach(([label,action])=>{
+  const b=document.createElement('button');
+  b.textContent=label;
+  b.onclick=e=>{
+   e.stopPropagation();
+   action();
+  };
+  info.appendChild(b);
+ });
 
-  card.appendChild(info);
-  card.addEventListener('click',()=>openDrama(d));
-  return card;
+ card.appendChild(info);
+ card.addEventListener('click',()=>openDrama(d));
+
+ return card;
 }
+
+/* VISUALIZZAZIONE */
 
 function render(){
-  const list=document.getElementById('list');
-  const favorites=document.getElementById('favorites');
+ const list=document.getElementById('list');
+ const favorites=document.getElementById('favorites');
 
-  list.innerHTML='';
-  favorites.innerHTML='';
+ list.innerHTML='';
+ favorites.innerHTML='';
 
-  if(!dramas.length){
-    list.textContent='Ancora nessun drama. Aggiungine uno! 🌸';
-  }else{
-    dramas.forEach(d=>list.appendChild(makeCard(d)));
-  }
+ if(!dramas.length){
+  list.textContent='Ancora nessun drama. Aggiungine uno! 🌸';
+ }else{
+  dramas.forEach(d=>list.appendChild(makeCard(d)));
+ }
 
-  const favs=dramas.filter(d=>d.favorite);
+ const favs=dramas.filter(d=>d.favorite);
 
-  if(!favs.length){
-    favorites.textContent='I tuoi preferiti appariranno qui. ❤️';
-  }else{
-    favs.forEach(d=>favorites.appendChild(makeCard(d)));
-  }
+ if(!favs.length){
+  favorites.textContent='I tuoi preferiti appariranno qui. ❤️';
+ }else{
+  favs.forEach(d=>favorites.appendChild(makeCard(d)));
+ }
 }
+
+/* =========================
+   CALENDARIO DRAMA
+========================= */
+
+document.getElementById('addCalendarButton')
+ .addEventListener('click',addCalendarDrama);
+
+function addCalendarDrama(){
+ const title=document.getElementById('calTitle').value.trim();
+ const country=document.getElementById('calCountry').value;
+ const status=document.getElementById('calStatus').value;
+ const premiere=document.getElementById('calPremiere').value;
+
+ if(!title){
+  alert('Scrivi il titolo del drama!');
+  return;
+ }
+
+ if(calendarDramas.some(d=>d.title.toLowerCase()===title.toLowerCase())){
+  alert('Questo drama è già nel calendario!');
+  return;
+ }
+
+ const drama={
+  id:Date.now(),
+  title,
+  country,
+  status,
+  premiere,
+  episodes:[]
+ };
+
+ calendarDramas.push(drama);
+
+ if(saveCalendar()){
+  document.getElementById('calTitle').value='';
+  document.getElementById('calPremiere').value='';
+  alert('Drama aggiunto al calendario! 🌸');
+ }else{
+  calendarDramas.pop();
+ }
+}
+
+/* AGGIUNGI EPISODI */
+
+function addCalendarEpisode(id){
+ const drama=calendarDramas.find(d=>d.id===id);
+ if(!drama)return;
+
+ const name=prompt('Numero o titolo della puntata:');
+ if(name===null||!name.trim())return;
+
+ const date=prompt('Data della puntata (AAAA-MM-GG):');
+ if(!date)return;
+
+ if(!validDate(date)){
+  alert('Inserisci una data valida nel formato AAAA-MM-GG.');
+  return;
+ }
+
+ drama.episodes=drama.episodes||[];
+ drama.episodes.push({
+  id:Date.now(),
+  name:name.trim(),
+  date:date
+ });
+
+ saveCalendar();
+}
+
+/* VERIFICA DATA */
+
+function validDate(value){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+ const date=new Date(value+'T00:00:00');
+ return !isNaN(date.getTime())&&
+  date.toISOString().slice(0,10)===value;
+}
+
+/* ELIMINA DRAMA CALENDARIO */
+
+function deleteCalendarDrama(id){
+ if(!confirm('Vuoi eliminare questo drama dal calendario?'))return;
+
+ const old=calendarDramas;
+ calendarDramas=calendarDramas.filter(d=>d.id!==id);
+
+ if(!saveCalendar())calendarDramas=old;
+}
+
+/* ELIMINA EPISODIO */
+
+function deleteCalendarEpisode(dramaId,episodeId){
+ const drama=calendarDramas.find(d=>d.id===dramaId);
+ if(!drama)return;
+
+ if(!confirm('Vuoi eliminare questa puntata?'))return;
+
+ const old=drama.episodes||[];
+ drama.episodes=old.filter(e=>e.id!==episodeId);
+
+ if(!saveCalendar())drama.episodes=old;
+}
+
+/* CAMBIA STATO CALENDARIO */
+
+function changeCalendarStatus(id){
+ const drama=calendarDramas.find(d=>d.id===id);
+ if(!drama)return;
+
+ drama.status=drama.status==='upcoming'?'airing':'upcoming';
+ saveCalendar();
+}
+
+/* DATE */
+
+function calendarDate(date){
+ if(!date)return 'Data non inserita';
+
+ return new Date(date+'T00:00:00').toLocaleDateString('it-IT');
+}
+
+function daysUntil(date){
+ if(!date)return '';
+
+ const today=new Date();
+ today.setHours(0,0,0,0);
+
+ const target=new Date(date+'T00:00:00');
+ const days=Math.ceil((target-today)/86400000);
+
+ if(days>0)return '⏳ Mancano '+days+' giorni';
+ if(days===0)return '💗 Oggi!';
+ return '🌸 Già iniziato';
+}
+
+/* RENDER CALENDARIO */
+
+function renderCalendar(){
+ const upcoming=document.getElementById('calUpcoming');
+ const airing=document.getElementById('calAiring');
+ const allEpisodes=document.getElementById('allEpisodes');
+
+ if(!upcoming||!airing||!allEpisodes)return;
+
+ upcoming.innerHTML='';
+ airing.innerHTML='';
+ allEpisodes.innerHTML='';
+
+ ['upcoming','airing'].forEach(status=>{
+  const container=status==='upcoming'?upcoming:airing;
+
+  const items=calendarDramas
+   .filter(d=>d.status===status)
+   .sort((a,b)=>(a.premiere||'9999').localeCompare(b.premiere||'9999'));
+
+  if(!items.length){
+   container.textContent='Nessun drama inserito per ora 🌸';
+   return;
+  }
+
+  items.forEach(d=>{
+   const card=document.createElement('div');
+   card.className='cal-card';
+
+   const title=document.createElement('h3');
+   title.textContent='🎬 '+d.title;
+
+   const country=document.createElement('p');
+   country.textContent='🌏 '+d.country;
+
+   const premiere=document.createElement('p');
+   premiere.textContent='📅 Debutto: '+calendarDate(d.premiere);
+
+   const countdown=document.createElement('p');
+   countdown.textContent=daysUntil(d.premiere);
+
+   const episodeTitle=document.createElement('b');
+   episodeTitle.textContent='📺 Calendario episodi';
+
+   card.append(title,country,premiere,countdown,episodeTitle);
+
+   const episodes=[...(d.episodes||[])]
+    .sort((a,b)=>a.date.localeCompare(b.date));
+
+   if(!episodes.length){
+    const empty=document.createElement('p');
+    empty.className='cal-small';
+    empty.textContent='Nessuna puntata programmata.';
+    card.appendChild(empty);
+   }else{
+    episodes.forEach(ep=>{
+     const row=document.createElement('div');
+     row.className='episode';
+
+     const p=document.createElement('p');
+     p.textContent='💗 '+ep.name+' — '+calendarDate(ep.date);
+
+     const removeEpisode=document.createElement('button');
+     removeEpisode.textContent='🗑️';
+     removeEpisode.onclick=()=>deleteCalendarEpisode(d.id,ep.id);
+
+     row.append(p,removeEpisode);
+     card.appendChild(row);
+    });
+   }
+
+   const add=document.createElement('button');
+   add.textContent='➕ Aggiungi puntata';
+   add.onclick=()=>addCalendarEpisode(d.id);
+
+   const change=document.createElement('button');
+   change.textContent=status==='upcoming'?'💗 Segna già in onda':'🌸 Segna in arrivo';
+   change.onclick=()=>changeCalendarStatus(d.id);
+
+   const remove=document.createElement('button');
+   remove.textContent='🗑️ Elimina drama';
+   remove.onclick=()=>deleteCalendarDrama(d.id);
+
+   card.append(add,change,remove);
+   container.appendChild(card);
+  });
+ });
+
+ /* TUTTE LE PROSSIME PUNTATE */
+
+ const episodes=[];
+
+ calendarDramas.forEach(d=>{
+  (d.episodes||[]).forEach(ep=>{
+   episodes.push({
+    title:d.title,
+    name:ep.name,
+    date:ep.date
+   });
+  });
+ });
+
+ episodes.sort((a,b)=>a.date.localeCompare(b.date));
+
+ if(!episodes.length){
+  allEpisodes.textContent='Non hai ancora programmato puntate. 🌸';
+ }else{
+  episodes.forEach(ep=>{
+   const p=document.createElement('p');
+   p.className='cal-card';
+   p.textContent='📺 '+ep.title+' — '+ep.name+' · '+calendarDate(ep.date);
+   allEpisodes.appendChild(p);
+  });
+ }
+}
+
+/* CONDIVISIONE */
 
 async function shareApp(){
-  const data={
-    title:'DRAMA ASIA 🌸',
-    text:'Vieni a scoprire DRAMA ASIA con me!',
-    url:'https://battagliacarmela24-del.github.io/Asia-drama/'
-  };
+ const data={
+  title:'DRAMA ASIA 🌸',
+  text:'Vieni a scoprire DRAMA ASIA con me!',
+  url:'https://battagliacarmela24-del.github.io/Asia-drama/'
+ };
 
-  if(navigator.share){
-    try{
-      await navigator.share(data);
-    }catch(error){}
-  }else{
-    try{
-      await navigator.clipboard.writeText(data.url);
-      alert('Link copiato! Puoi inviarlo alle tue amiche 💗');
-    }catch(error){
-      prompt('Copia questo link:',data.url);
-    }
+ if(navigator.share){
+  try{
+   await navigator.share(data);
+  }catch(e){}
+ }else{
+  try{
+   await navigator.clipboard.writeText(data.url);
+   alert('Link copiato! Puoi inviarlo alle tue amiche 💗');
+  }catch(e){
+   prompt('Copia questo link:',data.url);
   }
+ }
 }
 
-render();
-</script>
+document.getElementById('shareButton').onclick=shareApp;
 
-<div style="text-align:center;padding:10px 18px 25px">
-<button onclick="shareApp()">💌 CONDIVIDI CON LE AMICHE</button>
-</div>
+/* AVVIO */
+
+render();
+renderCalendar();
+
+</script>
 
 </body>
 </html>
