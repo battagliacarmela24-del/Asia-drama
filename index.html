@@ -5,6 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#d85ca5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DRAMA ASIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>DRAMA ASIA 🌸</title>
 
 <style>
@@ -135,8 +140,6 @@ dialog h2{text-align:center}
 <button class="country" data-country="Tutti 🌏">🌏 Tutti</button>
 </div>
 
-<!-- RICERCA -->
-
 <div class="panel">
 <h2>🔎 Cerca un drama</h2>
 <input id="search" placeholder="Scrivi il titolo del drama...">
@@ -146,21 +149,15 @@ dialog h2{text-align:center}
 <div id="preview"></div>
 </div>
 
-<!-- COLLEZIONE -->
-
 <div class="panel">
 <h2>💗 La mia collezione</h2>
 <div id="list"></div>
 </div>
 
-<!-- PREFERITI -->
-
 <div class="panel">
 <h2>❤️ I miei preferiti</h2>
 <div id="favorites"></div>
 </div>
-
-<!-- CALENDARIO -->
 
 <section id="calendarAsia">
 
@@ -221,10 +218,6 @@ Non perdere nemmeno una puntata! 💗
 </footer>
 
 <script>
-/* =========================
-   COLLEZIONE DRAMA
-========================= */
-
 const STORAGE_KEY='dramasAsia';
 const CAL_KEY='dramaAsiaCalendar';
 
@@ -232,14 +225,11 @@ function readStorage(key){
  try{
   const data=JSON.parse(localStorage.getItem(key)||'[]');
   return Array.isArray(data)?data:[];
- }catch(e){
-  return [];
- }
+ }catch(e){return [];}
 }
 
 let dramas=readStorage(STORAGE_KEY);
 let calendarDramas=readStorage(CAL_KEY);
-
 let current='Corea 🇰🇷';
 let selected=null;
 
@@ -303,7 +293,6 @@ async function searchDrama(){
   const response=await fetch(
    'https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q)
   );
-
   if(!response.ok)throw new Error();
 
   const data=await response.json();
@@ -353,7 +342,6 @@ async function loadDetails(id){
   const response=await fetch(
    'https://api.tvmaze.com/shows/'+id+'?_embed[]=cast&_embed[]=episodes'
   );
-
   if(!response.ok)throw new Error();
 
   const show=await response.json();
@@ -479,9 +467,7 @@ function addDrama(){
   document.getElementById('preview').textContent=
    '💗 Drama aggiunto alla tua collezione!';
   selected=null;
- }else{
-  dramas.pop();
- }
+ }else{dramas.pop();}
 }
 
 /* MODIFICHE DRAMA */
@@ -500,7 +486,6 @@ function update(id){
 
  const old=d.watched;
  d.watched=Math.max(0,Math.min(d.episodes||Infinity,Number(n)));
-
  if(!save())d.watched=old;
 }
 
@@ -512,7 +497,6 @@ function changeStatus(id){
   'Scrivi: Da vedere, In visione oppure Completato',
   d.status
  );
-
  if(s===null)return;
 
  const status=s.trim();
@@ -588,7 +572,6 @@ function openDrama(d){
  ];
 
  const details=document.createElement('div');
-
  descriptions.forEach(item=>{
   const p=document.createElement('p');
   p.textContent=item;
@@ -601,7 +584,6 @@ function openDrama(d){
 
  dialog.append(heading,details,close);
  document.body.appendChild(dialog);
-
  dialog.addEventListener('close',()=>dialog.remove());
  dialog.showModal();
 }
@@ -657,7 +639,6 @@ function makeCard(d){
 
  card.appendChild(info);
  card.addEventListener('click',()=>openDrama(d));
-
  return card;
 }
 
@@ -685,9 +666,7 @@ function render(){
  }
 }
 
-/* =========================
-   CALENDARIO DRAMA
-========================= */
+/* CALENDARIO */
 
 document.getElementById('addCalendarButton')
  .addEventListener('click',addCalendarDrama);
@@ -723,9 +702,7 @@ function addCalendarDrama(){
   document.getElementById('calTitle').value='';
   document.getElementById('calPremiere').value='';
   alert('Drama aggiunto al calendario! 🌸');
- }else{
-  calendarDramas.pop();
- }
+ }else{calendarDramas.pop();}
 }
 
 /* AGGIUNGI EPISODI */
@@ -771,7 +748,6 @@ function deleteCalendarDrama(id){
 
  const old=calendarDramas;
  calendarDramas=calendarDramas.filter(d=>d.id!==id);
-
  if(!saveCalendar())calendarDramas=old;
 }
 
@@ -785,7 +761,6 @@ function deleteCalendarEpisode(dramaId,episodeId){
 
  const old=drama.episodes||[];
  drama.episodes=old.filter(e=>e.id!==episodeId);
-
  if(!saveCalendar())drama.episodes=old;
 }
 
@@ -803,7 +778,6 @@ function changeCalendarStatus(id){
 
 function calendarDate(date){
  if(!date)return 'Data non inserita';
-
  return new Date(date+'T00:00:00').toLocaleDateString('it-IT');
 }
 
@@ -909,8 +883,6 @@ function renderCalendar(){
   });
  });
 
- /* TUTTE LE PROSSIME PUNTATE */
-
  const episodes=[];
 
  calendarDramas.forEach(d=>{
@@ -947,9 +919,7 @@ async function shareApp(){
  };
 
  if(navigator.share){
-  try{
-   await navigator.share(data);
-  }catch(e){}
+  try{await navigator.share(data);}catch(e){}
  }else{
   try{
    await navigator.clipboard.writeText(data.url);
@@ -967,7 +937,16 @@ document.getElementById('shareButton').onclick=shareApp;
 render();
 renderCalendar();
 
-</script>
+/* INSTALLAZIONE PWA */
 
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./service-worker.js')
+   .then(()=>console.log('DRAMA ASIA pronta per l’installazione 🌸'))
+   .catch(error=>console.error('Errore Service Worker:',error));
+ });
+}
+
+</script>
 </body>
 </html>
