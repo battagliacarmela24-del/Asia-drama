@@ -253,30 +253,41 @@ function removeDrama(id){
  }
 }
 
+
 function makeCard(d){
  const card=document.createElement('div');
  card.className='drama';
+ card.style.cursor='pointer';
+
  if(d.image){
   const img=document.createElement('img');
   img.src=d.image;
   img.alt=d.name;
   card.appendChild(img);
  }
+
  const info=document.createElement('div');
  info.className='drama-info';
+
  const title=document.createElement('b');
  title.textContent=d.name;
+
  const meta=document.createElement('p');
  meta.className='small';
  meta.textContent=d.country+' · '+d.status+' · '+(d.year||'');
+
  const episodes=document.createElement('p');
  episodes.textContent='🎬 Episodi: '+(d.watched||0)+'/'+(d.episodes||0);
+
  const rating=document.createElement('p');
  rating.textContent='⭐ Il mio voto: '+(d.rating?d.rating+'/10':'Non ancora votato');
+
  const plot=document.createElement('p');
  plot.className='small';
  plot.textContent=d.summary||'Nessuna trama disponibile.';
+
  info.append(title,meta,episodes,rating,plot);
+
  const buttons=[
   ['✏️ Episodi',()=>update(d.id)],
   ['⭐ Stato',()=>changeStatus(d.id)],
@@ -284,17 +295,63 @@ function makeCard(d){
   [d.favorite?'💔 Togli dai preferiti':'❤️ Preferito',()=>favorite(d.id)],
   ['🗑️ Elimina',()=>removeDrama(d.id)]
  ];
+
  buttons.forEach(([label,action])=>{
   const b=document.createElement('button');
   b.textContent=label;
   b.onclick=action;
   info.appendChild(b);
  });
+
  card.appendChild(info);
+
+ card.addEventListener('click',event=>{
+  if(event.target.closest('button')) return;
+
+  const dialog=document.createElement('dialog');
+  const heading=document.createElement('h2');
+  heading.textContent=d.name;
+
+  const details=document.createElement('div');
+
+  if(d.image){
+   const image=document.createElement('img');
+   image.src=d.image;
+   image.alt=d.name;
+   image.style.maxWidth='100%';
+   details.appendChild(image);
+  }
+
+  const description=[
+   '🌏 Paese: '+(d.country||'Non indicato'),
+   '📅 Anno: '+(d.year||'Non indicato'),
+   '📺 Stato: '+(d.status||'Non indicato'),
+   '🎬 Episodi: '+(d.watched||0)+'/'+(d.episodes||0),
+   '⭐ Voto: '+(d.rating?d.rating+'/10':'Non ancora votato'),
+   '📖 Trama: '+(d.summary||'Nessuna trama disponibile.')
+  ];
+
+  description.forEach(item=>{
+   const p=document.createElement('p');
+   p.textContent=item;
+   details.appendChild(p);
+  });
+
+  const close=document.createElement('button');
+  close.textContent='💗 Chiudi';
+  close.onclick=()=>dialog.close();
+
+  dialog.append(heading,details,close);
+  document.body.appendChild(dialog);
+
+  dialog.addEventListener('close',()=>dialog.remove());
+  dialog.showModal();
+ });
+
  return card;
 }
 
-function render(){
+ function render(){
  const filtered=current==='Tutti 🌏'?dramas:dramas.filter(d=>d.country===current);
  const list=document.getElementById('list');
  const favorites=document.getElementById('favorites');
