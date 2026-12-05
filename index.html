@@ -43,6 +43,7 @@ footer{text-align:center;padding:25px;color:#96618c}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🌸 DRAMA ASIA 🌸</h1>
 <p>Il tuo piccolo mondo di drama asiatici 💜</p>
@@ -82,14 +83,36 @@ footer{text-align:center;padding:25px;color:#96618c}
 <footer>🌸 DRAMA ASIA · Fatto con amore 💜</footer>
 
 <script>
-let dramas=[];
-try{
-  dramas=JSON.parse(localStorage.getItem('dramasAsia')||'[]');
-  if(!Array.isArray(dramas))dramas=[];
-}catch(e){dramas=[];}
+const STORAGE_KEY = 'dramasAsia';
 
-let current='Corea 🇰🇷';
-let selected=null;
+function loadDramas(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const data = saved ? JSON.parse(saved) : [];
+    return Array.isArray(data) ? data : [];
+  }catch(error){
+    console.error('Errore caricamento:',error);
+    return [];
+  }
+}
+
+let dramas = loadDramas();
+let current = 'Corea 🇰🇷';
+let selected = null;
+
+function save(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(dramas));
+    const check = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+    if(!Array.isArray(check)) throw new Error('Verifica salvataggio fallita');
+    render();
+    return true;
+  }catch(error){
+    console.error('Errore salvataggio:',error);
+    alert('⚠️ Non è stato possibile salvare le modifiche. Controlla lo spazio disponibile e le impostazioni del browser.');
+    return false;
+  }
+}
 
 function country(c,btn){
   current=c;
@@ -153,7 +176,7 @@ async function searchDrama(){
       card.append(title,button);
       results.appendChild(card);
     });
-  }catch(e){
+  }catch(error){
     msg.textContent='Problema di connessione. Controlla Internet e riprova.';
   }
 }
@@ -224,7 +247,7 @@ async function loadDetails(id){
 
     box.append(title,info,genres,actors,language,heading,plot,rating,add);
     preview.appendChild(box);
-  }catch(e){
+  }catch(error){
     preview.textContent='Non riesco a caricare la scheda. Riprova tra poco.';
   }
 }
@@ -240,7 +263,7 @@ function addDrama(){
 
   const rating=Number(document.getElementById('newRating').value)||0;
 
-  dramas.push({
+  const newDrama={
     id:Date.now(),
     name:selected.name,
     country:current,
@@ -254,60 +277,85 @@ function addDrama(){
     genres:selected.genres,
     rating:rating,
     favorite:false
-  });
+  };
 
-  save();
-  document.getElementById('preview').innerHTML='<p>💗 Drama aggiunto alla tua collezione!</p>';
-  selected=null;
-}
+  dramas.push(newDrama);
 
-function save(){
-  localStorage.setItem('dramasAsia',JSON.stringify(dramas));
-  render();
+  if(save()){
+    document.getElementById('preview').innerHTML='<p>💗 Drama aggiunto alla tua collezione!</p>';
+    selected=null;
+  }else{
+    dramas.pop();
+  }
 }
 
 function update(id){
   const d=dramas.find(x=>x.id===id);
   if(!d)return;
+
   const n=prompt('Quanti episodi hai guardato?',d.watched||0);
-  if(n!==null&&!isNaN(n)&&n.trim()!==''){
-    d.watched=Math.max(0,Math.min(d.episodes||Infinity,Number(n)));
-    save();
+  if(n===null)return;
+
+  if(n.trim()===''||!Number.isFinite(Number(n))||Number(n)<0){
+    alert('Inserisci un numero valido di episodi.');
+    return;
   }
+
+  const old=d.watched;
+  d.watched=Math.max(0,Math.min(d.episodes||Infinity,Number(n)));
+  if(!save())d.watched=old;
 }
 
 function changeStatus(id){
   const d=dramas.find(x=>x.id===id);
   if(!d)return;
+
   const s=prompt('Scrivi: Da vedere, In visione oppure Completato',d.status);
-  if(['Da vedere','In visione','Completato','Preferito'].includes(s)){
-    d.status=s;
-    save();
+  if(s===null)return;
+
+  const status=s.trim();
+  if(!['Da vedere','In visione','Completato'].includes(status)){
+    alert('Scegli uno di questi stati: Da vedere, In visione oppure Completato.');
+    return;
   }
+
+  const old=d.status;
+  d.status=status;
+  if(!save())d.status=old;
 }
 
 function rateDrama(id){
   const d=dramas.find(x=>x.id===id);
   if(!d)return;
+
   const n=prompt('Il tuo voto da 1 a 10',d.rating||'');
-  if(n!==null&&Number(n)>=1&&Number(n)<=10){
-    d.rating=Number(n);
-    save();
+  if(n===null)return;
+
+  if(n.trim()===''||!Number.isFinite(Number(n))||Number(n)<1||Number(n)>10){
+    alert('Inserisci un voto da 1 a 10.');
+    return;
   }
+
+  const old=d.rating;
+  d.rating=Number(n);
+  if(!save())d.rating=old;
 }
 
 function favorite(id){
   const d=dramas.find(x=>x.id===id);
   if(!d)return;
+
+  const old=d.favorite;
   d.favorite=!d.favorite;
-  save();
+  if(!save())d.favorite=old;
 }
 
 function removeDrama(id){
-  if(confirm('Vuoi eliminare questo drama?')){
-    dramas=dramas.filter(x=>x.id!==id);
-    save();
-  }
+  if(!confirm('Vuoi eliminare questo drama?'))return;
+
+  const old=dramas;
+  dramas=dramas.filter(x=>x.id!==id);
+  if(!save())dramas=old;
 }
 
 function openDrama(d){
@@ -434,12 +482,12 @@ async function shareApp(){
   if(navigator.share){
     try{
       await navigator.share(data);
-    }catch(e){}
+    }catch(error){}
   }else{
     try{
       await navigator.clipboard.writeText(data.url);
       alert('Link copiato! Puoi inviarlo alle tue amiche 💗');
-    }catch(e){
+    }catch(error){
       prompt('Copia questo link:',data.url);
     }
   }
@@ -451,5 +499,6 @@ render();
 <div style="text-align:center;padding:10px 18px 25px">
 <button onclick="shareApp()">💌 CONDIVIDI CON LE AMICHE</button>
 </div>
+
 </body>
 </html>
